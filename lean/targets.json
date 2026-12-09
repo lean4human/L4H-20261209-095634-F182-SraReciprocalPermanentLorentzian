@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-095634-F182-SraReciprocalPermanentLorentzian",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$ and let $A$ be a real $n\\times n$ inverse $M$-matrix. For $S\\subseteq[n]=\\{1,\\ldots,n\\}$, let $A_S=A[S,S]$ and write $\\operatorname{per}(A_S)$ for its permanent, with $\\operatorname{per}(A_\\varnothing)=1$. Form the homogeneous polynomial\n$$\nf_A(x_0,x_1,\\ldots,x_n)\n=\\sum_{S\\subseteq[n]}\\frac{x_0^{n-|S|}\\prod_{i\\in S}x_i}{\\operatorname{per}(A_S)}.\n$$\nIs $f_A$ Lorentzian for every such $A$ in every positive dimension?",
+          "title": "Suvrit Sra’s Question 4(d) on Lorentzianity of reciprocal-permanent polynomials of inverse M-matrices",
+          "value": "The question asks whether reciprocals of principal permanents, assembled as coefficients of a single homogeneous polynomial, obey the Lorentzian constraints in every dimension."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 1$，$A$ 是实 $n\\times n$ 逆 $M$ 矩阵。对 $S\\subseteq[n]=\\{1,\\ldots,n\\}$，记 $A_S=A[S,S]$，以 $\\operatorname{per}(A_S)$ 表示其积和式，并约定 $\\operatorname{per}(A_\\varnothing)=1$。构造齐次多项式\n$$\nf_A(x_0,x_1,\\ldots,x_n)\n=\\sum_{S\\subseteq[n]}\\frac{x_0^{n-|S|}\\prod_{i\\in S}x_i}{\\operatorname{per}(A_S)}.\n$$\n在任意正整数维数下，对每个这样的 $A$，$f_A$ 都是洛伦兹多项式吗？",
+          "title": "Suvrit Sra 第 4 节 (d) 关于逆 M 矩阵主积和式倒数多项式的洛伦兹性问题",
+          "value": "本题考察把各主子矩阵积和式的倒数作为同一个齐次多项式的系数后，所得多项式是否在每个维数下都满足洛伦兹条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Suvrit Sra"
+        ],
+        "locator": "§4(d), printed and PDF p. 6, displayed formula for f_A and the question “Is f_A Lorentzian for every inverse M-matrix A?”",
+        "path": "README.md",
+        "prior_credit": "Suvrit Sra posed §4(d). His Theorem 1.2 gives a 5×5 inverse M-matrix that violates the ordinary permanent-product inequality. Brändén and Huh supply the definition of Lorentzianity. TrureTuring (The Omega Institute) formally refutes §4(d) with Sra’s matrix in D5.S3.Combinatorics.Permanental.SraReciprocalPermanentLorentzianRefutation.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "ae9878f0ef7d8350942dfd61b15748269b98f90e",
+        "sha256": "d3adc67f83362a8527d6c84264cf8a781d1627365c0c5bf8505ec346cf2cd1cc"
+      },
+      "state": "preparing",
+      "target_digest": "850e1a59cccafbdb4ddc9b028170839b94fe449d6e36d2f5383833bde74a4696"
+    }
+  }
 }

@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$ and let $A$ be a real $n\\times n$ inverse $M$-matrix. For $S\\subseteq[n]=\\{1,\\ldots,n\\}$, let $A_S=A[S,S]$ and write $\\operatorname{per}(A_S)$ for its permanent, with $\\operatorname{per}(A_\\varnothing)=1$. Form the homogeneous polynomial\n$$\nf_A(x_0,x_1,\\ldots,x_n)\n=\\sum_{S\\subseteq[n]}\\frac{x_0^{n-|S|}\\prod_{i\\in S}x_i}{\\operatorname{per}(A_S)}.\n$$\nIs $f_A$ Lorentzian for every such $A$ in every positive dimension?",
+      "id": "dimension-and-direction",
+      "lean_fragment": "/-- The affirmative assertion in Sra, arXiv:2609.39979v1, §4(d), p. 6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ A : Matrix (Fin n) (Fin n) ℝ,\n    SraReciprocalPermanent.InverseMMatrix A →\n      SraReciprocalPermanent.Lorentzian n (SraReciprocalPermanent.reciprocalPolynomial A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An inverse $M$-matrix is entrywise nonnegative and invertible, with $(A^{-1})_{ij}\\le 0$ for $i\\ne j$.",
+      "id": "inverse-m-matrix",
+      "lean_fragment": "/-- Inverse M-matrices in Sra's Definition 1.3. -/\ndef SraReciprocalPermanent.InverseMMatrix {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  (∀ i j : Fin n, 0 ≤ A i j) ∧ IsUnit A.det ∧\n    ∀ i j : Fin n, i ≠ j → A⁻¹ i j ≤ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 1$ and let $A$ be a real $n\\times n$ inverse $M$-matrix. For $S\\subseteq[n]=\\{1,\\ldots,n\\}$, let $A_S=A[S,S]$ and write $\\operatorname{per}(A_S)$ for its permanent, with $\\operatorname{per}(A_\\varnothing)=1$. Form the homogeneous polynomial",
+      "id": "principal-permanent",
+      "lean_fragment": "/-- The permanent of the principal submatrix indexed by `S`. -/\nnoncomputable def SraReciprocalPermanent.principalPermanent {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℝ) (S : Finset (Fin n)) : ℝ :=\n  (A.submatrix (fun i : S => (i : Fin n)) (fun i : S => (i : Fin n))).permanent",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 1$ and let $A$ be a real $n\\times n$ inverse $M$-matrix. For $S\\subseteq[n]=\\{1,\\ldots,n\\}$, let $A_S=A[S,S]$ and write $\\operatorname{per}(A_S)$ for its permanent, with $\\operatorname{per}(A_\\varnothing)=1$. Form the homogeneous polynomial\n$$\nf_A(x_0,x_1,\\ldots,x_n)\n=\\sum_{S\\subseteq[n]}\\frac{x_0^{n-|S|}\\prod_{i\\in S}x_i}{\\operatorname{per}(A_S)}.\n$$\nIs $f_A$ Lorentzian for every such $A$ in every positive dimension?",
+      "id": "reciprocal-polynomial",
+      "lean_fragment": "/-- The variable `none` represents `x₀` and `some i` represents `xᵢ₊₁`. -/\nnoncomputable def SraReciprocalPermanent.reciprocalPolynomial {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℝ) : MvPolynomial (Option (Fin n)) ℝ :=\n  ∑ S : Finset (Fin n), C (SraReciprocalPermanent.principalPermanent A S)⁻¹ *\n    X none ^ (n - S.card) * ∏ i ∈ S, X (some i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use Brändén and Huh’s Definition 2.1. A strictly Lorentzian homogeneous polynomial of degree $d$ has positive coefficients for all monomials of degree $d$. In degrees $0$ and $1$ this suffices. In degree $2$ its Hessian must also be nonsingular and have exactly one positive eigenvalue, counted with multiplicity. In degree $d>2$ every first partial derivative must be strictly Lorentzian of degree $d-1$. A degree-$d$ homogeneous polynomial is Lorentzian if it belongs to the closure of the strict class in the Euclidean topology on degree-$d$ coefficients.",
+      "id": "positive-homogeneous-base",
+      "lean_fragment": "/-- Homogeneous of degree `d`, with every coefficient of that degree positive. -/\ndef SraReciprocalPermanent.positiveHomogeneous {n : ℕ} (d : ℕ)\n    (f : MvPolynomial (Option (Fin n)) ℝ) : Prop :=\n  f.IsHomogeneous d ∧\n    ∀ a : Option (Fin n) →₀ ℕ, a.sum (fun _ k => k) = d → 0 < f.coeff a\n\n/-- The Hessian of a homogeneous quadratic is independent of the evaluation point. -/\nnoncomputable def SraReciprocalPermanent.quadraticHessian {n : ℕ}\n    (f : MvPolynomial (Option (Fin n)) ℝ) : Matrix (Option (Fin n)) (Option (Fin n)) ℝ :=\n  fun i j => (pderiv i (pderiv j f)).coeff 0\n\n/-- The strict classes of Brändén and Huh, Definition 2.1. -/\ndef SraReciprocalPermanent.strictlyLorentzian {n : ℕ} :\n    (d : ℕ) → MvPolynomial (Option (Fin n)) ℝ → Prop\n  | 0, f => SraReciprocalPermanent.positiveHomogeneous 0 f\n  | 1, f => SraReciprocalPermanent.positiveHomogeneous 1 f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use Brändén and Huh’s Definition 2.1. A strictly Lorentzian homogeneous polynomial of degree $d$ has positive coefficients for all monomials of degree $d$. In degrees $0$ and $1$ this suffices. In degree $2$ its Hessian must also be nonsingular and have exactly one positive eigenvalue, counted with multiplicity. In degree $d>2$ every first partial derivative must be strictly Lorentzian of degree $d-1$. A degree-$d$ homogeneous polynomial is Lorentzian if it belongs to the closure of the strict class in the Euclidean topology on degree-$d$ coefficients.",
+      "id": "strict-quadratic-hessian",
+      "lean_fragment": "/-- The Hessian of a homogeneous quadratic is independent of the evaluation point. -/\nnoncomputable def SraReciprocalPermanent.quadraticHessian {n : ℕ}\n    (f : MvPolynomial (Option (Fin n)) ℝ) : Matrix (Option (Fin n)) (Option (Fin n)) ℝ :=\n  fun i j => (pderiv i (pderiv j f)).coeff 0\n\n/-- The strict classes of Brändén and Huh, Definition 2.1. -/\ndef SraReciprocalPermanent.strictlyLorentzian {n : ℕ} :\n    (d : ℕ) → MvPolynomial (Option (Fin n)) ℝ → Prop\n  | 0, f => SraReciprocalPermanent.positiveHomogeneous 0 f\n  | 1, f => SraReciprocalPermanent.positiveHomogeneous 1 f\n  | 2, f => SraReciprocalPermanent.positiveHomogeneous 2 f ∧\n      ∃ h : (SraReciprocalPermanent.quadraticHessian f).IsHermitian,\n        (∀ i : Option (Fin n), h.eigenvalues i ≠ 0) ∧\n        ∃! i : Option (Fin n), 0 < h.eigenvalues i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use Brändén and Huh’s Definition 2.1. A strictly Lorentzian homogeneous polynomial of degree $d$ has positive coefficients for all monomials of degree $d$. In degrees $0$ and $1$ this suffices. In degree $2$ its Hessian must also be nonsingular and have exactly one positive eigenvalue, counted with multiplicity. In degree $d>2$ every first partial derivative must be strictly Lorentzian of degree $d-1$. A degree-$d$ homogeneous polynomial is Lorentzian if it belongs to the closure of the strict class in the Euclidean topology on degree-$d$ coefficients.",
+      "id": "strict-higher-degree-recursion",
+      "lean_fragment": "  | k + 3, f => SraReciprocalPermanent.positiveHomogeneous (k + 3) f ∧\n      ∀ i : Option (Fin n), SraReciprocalPermanent.strictlyLorentzian (k + 2) (pderiv i f)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use Brändén and Huh’s Definition 2.1. A strictly Lorentzian homogeneous polynomial of degree $d$ has positive coefficients for all monomials of degree $d$. In degrees $0$ and $1$ this suffices. In degree $2$ its Hessian must also be nonsingular and have exactly one positive eigenvalue, counted with multiplicity. In degree $d>2$ every first partial derivative must be strictly Lorentzian of degree $d-1$. A degree-$d$ homogeneous polynomial is Lorentzian if it belongs to the closure of the strict class in the Euclidean topology on degree-$d$ coefficients.",
+      "id": "lorentzian-closure",
+      "lean_fragment": "/-- Closure of the strict class in the degree-`d` coefficient space. -/\ndef SraReciprocalPermanent.Lorentzian {n : ℕ} (d : ℕ)\n    (f : MvPolynomial (Option (Fin n)) ℝ) : Prop :=\n  f.IsHomogeneous d ∧ ∀ ε : ℝ, 0 < ε →\n    ∃ g : MvPolynomial (Option (Fin n)) ℝ, SraReciprocalPermanent.strictlyLorentzian d g ∧\n      ∀ a : Option (Fin n) →₀ ℕ, a.sum (fun _ k => k) = d →\n        |g.coeff a - f.coeff a| < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ae9878f0ef7d8350942dfd61b15748269b98f90e",
+  "reading": {
+    "en": {
+      "contribution": "The target states the affirmative universal assertion using the full coefficient-closure definition. The fixed TrureTuring disproof identifies a five-dimensional inverse M-matrix whose threefold derivative Hessian remains positive definite on a two-dimensional subspace under sufficiently small coefficient perturbations.",
+      "credit": "Suvrit Sra posed §4(d) in arXiv:2609.39979v1 and supplied the witness matrix in Theorem 1.2 for a permanent inequality. Petter Brändén and June Huh supply the Lorentzian definition. The TrureTuring development proves the Lorentzian disproof.",
+      "motivation": "Sra asks whether reciprocal principal permanents define a Lorentzian generating polynomial for every inverse M-matrix. His comparison is the real stability of the analogous determinant polynomial for positive semidefinite matrices.",
+      "statement": "Let $n\\ge 1$ and let $A$ be a real $n\\times n$ inverse $M$-matrix. For $S\\subseteq[n]=\\{1,\\ldots,n\\}$, let $A_S=A[S,S]$ and write $\\operatorname{per}(A_S)$ for its permanent, with $\\operatorname{per}(A_\\varnothing)=1$. Form the homogeneous polynomial\n$$\nf_A(x_0,x_1,\\ldots,x_n)\n=\\sum_{S\\subseteq[n]}\\frac{x_0^{n-|S|}\\prod_{i\\in S}x_i}{\\operatorname{per}(A_S)}.\n$$\nIs $f_A$ Lorentzian for every such $A$ in every positive dimension?",
+      "title": "Suvrit Sra’s Question 4(d) on Lorentzianity of reciprocal-permanent polynomials of inverse M-matrices"
+    },
+    "zh": {
+      "contribution": "目标以严格类的系数闭包表达完整的全称肯定命题。固定的 TrureTuring 声明给出五阶逆 M 矩阵反例，其三重偏导的 Hessian 在二维子空间上的正定性在充分小的系数扰动下仍然成立。",
+      "credit": "Suvrit Sra 在 arXiv:2609.39979v1 第 4 节 (d) 提出问题，并在定理 1.2 中用该矩阵否证积和式不等式。Petter Brändén 与 June Huh 给出洛伦兹多项式定义。TrureTuring 完成洛伦兹性的形式化否证。",
+      "motivation": "Sra 问每个逆 M 矩阵的主积和式取倒数后，是否给出洛伦兹生成多项式。论文以半正定矩阵对应的行列式多项式的实稳定性作为比较。",
+      "statement": "设 $n\\ge 1$，$A$ 是实 $n\\times n$ 逆 $M$ 矩阵。对 $S\\subseteq[n]=\\{1,\\ldots,n\\}$，记 $A_S=A[S,S]$，以 $\\operatorname{per}(A_S)$ 表示其积和式，并约定 $\\operatorname{per}(A_\\varnothing)=1$。构造齐次多项式\n$$\nf_A(x_0,x_1,\\ldots,x_n)\n=\\sum_{S\\subseteq[n]}\\frac{x_0^{n-|S|}\\prod_{i\\in S}x_i}{\\operatorname{per}(A_S)}.\n$$\n在任意正整数维数下，对每个这样的 $A$，$f_A$ 都是洛伦兹多项式吗？",
+      "title": "Suvrit Sra 第 4 节 (d) 关于逆 M 矩阵主积和式倒数多项式的洛伦兹性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-095634-F182-SraReciprocalPermanentLorentzian",
+  "review_scope": {
+    "boundary_cases": "The empty principal permanent is one and contributes x₀ⁿ. The strict recursion covers degrees zero and one, the quadratic signature condition, and all higher degrees. Dimension one is included.",
+    "correspondence": {
+      "conclusion": "The proposition asserts Lorentzianity in homogeneous degree n for the reciprocal-principal-permanent polynomial of each eligible matrix.",
+      "correspondence": "Relabel i ∈ Fin n as i+1 and none as x₀. Principal restrictions and sums match the displayed coefficients. Finite-layer coefficientwise ε approximation is equivalent to Euclidean closure of the strict class.",
+      "definitions": "Sra’s principal restriction, empty permanent, equation (1.2), and Definition 1.3 specify the matrix and polynomial. Inversion rewrites the existential A = M⁻¹ in Definition 1.3 as the signs of A and A⁻¹ for invertible A. Brändén and Huh’s Definition 2.1 specifies the recursive strict class and its closure.",
+      "hypotheses": "The matrix is real and square in arbitrary positive dimension, with nonnegative entries, nonzero determinant, and nonpositive off-diagonal entries of its inverse.",
+      "reviewer": "site-review--B2smfffCcSSezAhc7TKJxsjXvzcP6LR9mHmpffbJGw",
+      "scope": "Section 4(d) gives a single universal assertion with all inverse M-matrices in scope. Sections 4(a)–(c) ask distinct questions on log-supermodularity of ordinary or α-permanents.",
+      "source_statement": "Suvrit Sra, A Koteljanskii inequality for permanents, arXiv:2609.39979v1, §4(d), p. 6, asks whether its displayed f_A is Lorentzian for every inverse M-matrix A."
+    },
+    "dependencies": "The target uses Mathlib determinant, matrix inverse, permanent, symmetric real matrix eigenvalues, polynomial coefficients, homogeneity, and partial differentiation.",
+    "domains": "The dimension ranges over positive naturals, matrix entries and polynomial coefficients are real, and all subsets of the finite matrix index set contribute monomials.",
+    "nonvacuity": "The identity is an inverse M-matrix in each positive dimension. All diagonal entries of an inverse M-matrix are positive by the diagonal equation for the product with its inverse, making all principal permanents positive.",
+    "preparer": "site-publication-ae9878f0ef7d8350942dfd61b15748269b98f90e",
+    "reviewer": "site-review--B2smfffCcSSezAhc7TKJxsjXvzcP6LR9mHmpffbJGw",
+    "source_sha256": "d3adc67f83362a8527d6c84264cf8a781d1627365c0c5bf8505ec346cf2cd1cc",
+    "target_digest": "850e1a59cccafbdb4ddc9b028170839b94fe449d6e36d2f5383833bde74a4696"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Suvrit Sra"
+    ],
+    "locator": "§4(d), printed and PDF p. 6, displayed formula for f_A and the question “Is f_A Lorentzian for every inverse M-matrix A?”",
+    "path": "README.md",
+    "prior_credit": "Suvrit Sra posed §4(d). His Theorem 1.2 gives a 5×5 inverse M-matrix that violates the ordinary permanent-product inequality. Brändén and Huh supply the definition of Lorentzianity. TrureTuring (The Omega Institute) formally refutes §4(d) with Sra’s matrix in D5.S3.Combinatorics.Permanental.SraReciprocalPermanentLorentzianRefutation.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "ae9878f0ef7d8350942dfd61b15748269b98f90e",
+    "sha256": "d3adc67f83362a8527d6c84264cf8a781d1627365c0c5bf8505ec346cf2cd1cc"
+  },
+  "source_digest": "d3adc67f83362a8527d6c84264cf8a781d1627365c0c5bf8505ec346cf2cd1cc",
+  "sources": {
+    "README.md": {
+      "sha256": "d3adc67f83362a8527d6c84264cf8a781d1627365c0c5bf8505ec346cf2cd1cc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset Matrix MvPolynomial\n\n/-- Inverse M-matrices in Sra's Definition 1.3. -/\ndef SraReciprocalPermanent.InverseMMatrix {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  (∀ i j : Fin n, 0 ≤ A i j) ∧ IsUnit A.det ∧\n    ∀ i j : Fin n, i ≠ j → A⁻¹ i j ≤ 0\n\n/-- The permanent of the principal submatrix indexed by `S`. -/\nnoncomputable def SraReciprocalPermanent.principalPermanent {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℝ) (S : Finset (Fin n)) : ℝ :=\n  (A.submatrix (fun i : S => (i : Fin n)) (fun i : S => (i : Fin n))).permanent\n\n/-- The variable `none` represents `x₀` and `some i` represents `xᵢ₊₁`. -/\nnoncomputable def SraReciprocalPermanent.reciprocalPolynomial {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℝ) : MvPolynomial (Option (Fin n)) ℝ :=\n  ∑ S : Finset (Fin n), C (SraReciprocalPermanent.principalPermanent A S)⁻¹ *\n    X none ^ (n - S.card) * ∏ i ∈ S, X (some i)\n\n/-- Homogeneous of degree `d`, with every coefficient of that degree positive. -/\ndef SraReciprocalPermanent.positiveHomogeneous {n : ℕ} (d : ℕ)\n    (f : MvPolynomial (Option (Fin n)) ℝ) : Prop :=\n  f.IsHomogeneous d ∧\n    ∀ a : Option (Fin n) →₀ ℕ, a.sum (fun _ k => k) = d → 0 < f.coeff a\n\n/-- The Hessian of a homogeneous quadratic is independent of the evaluation point. -/\nnoncomputable def SraReciprocalPermanent.quadraticHessian {n : ℕ}\n    (f : MvPolynomial (Option (Fin n)) ℝ) : Matrix (Option (Fin n)) (Option (Fin n)) ℝ :=\n  fun i j => (pderiv i (pderiv j f)).coeff 0\n\n/-- The strict classes of Brändén and Huh, Definition 2.1. -/\ndef SraReciprocalPermanent.strictlyLorentzian {n : ℕ} :\n    (d : ℕ) → MvPolynomial (Option (Fin n)) ℝ → Prop\n  | 0, f => SraReciprocalPermanent.positiveHomogeneous 0 f\n  | 1, f => SraReciprocalPermanent.positiveHomogeneous 1 f\n  | 2, f => SraReciprocalPermanent.positiveHomogeneous 2 f ∧\n      ∃ h : (SraReciprocalPermanent.quadraticHessian f).IsHermitian,\n        (∀ i : Option (Fin n), h.eigenvalues i ≠ 0) ∧\n        ∃! i : Option (Fin n), 0 < h.eigenvalues i\n  | k + 3, f => SraReciprocalPermanent.positiveHomogeneous (k + 3) f ∧\n      ∀ i : Option (Fin n), SraReciprocalPermanent.strictlyLorentzian (k + 2) (pderiv i f)\n\n/-- Closure of the strict class in the degree-`d` coefficient space. -/\ndef SraReciprocalPermanent.Lorentzian {n : ℕ} (d : ℕ)\n    (f : MvPolynomial (Option (Fin n)) ℝ) : Prop :=\n  f.IsHomogeneous d ∧ ∀ ε : ℝ, 0 < ε →\n    ∃ g : MvPolynomial (Option (Fin n)) ℝ, SraReciprocalPermanent.strictlyLorentzian d g ∧\n      ∀ a : Option (Fin n) →₀ ℕ, a.sum (fun _ k => k) = d →\n        |g.coeff a - f.coeff a| < ε\n\n/-- The affirmative assertion in Sra, arXiv:2609.39979v1, §4(d), p. 6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ A : Matrix (Fin n) (Fin n) ℝ,\n    SraReciprocalPermanent.InverseMMatrix A →\n      SraReciprocalPermanent.Lorentzian n (SraReciprocalPermanent.reciprocalPolynomial A)\n",
+    "state": "preparing",
+    "target_digest": "850e1a59cccafbdb4ddc9b028170839b94fe449d6e36d2f5383833bde74a4696"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "本题考察把各主子矩阵积和式的倒数作为同一个齐次多项式的系数后，所得多项式是否在每个维数下都满足洛伦兹条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty principal permanent is one and contributes x₀ⁿ. The strict recursion covers degrees zero and one, the quadratic signature condition, and all higher degrees. Dimension one is included.",
+        "correspondence": {
+          "conclusion": "The proposition asserts Lorentzianity in homogeneous degree n for the reciprocal-principal-permanent polynomial of each eligible matrix.",
+          "correspondence": "Relabel i ∈ Fin n as i+1 and none as x₀. Principal restrictions and sums match the displayed coefficients. Finite-layer coefficientwise ε approximation is equivalent to Euclidean closure of the strict class.",
+          "definitions": "Sra’s principal restriction, empty permanent, equation (1.2), and Definition 1.3 specify the matrix and polynomial. Inversion rewrites the existential A = M⁻¹ in Definition 1.3 as the signs of A and A⁻¹ for invertible A. Brändén and Huh’s Definition 2.1 specifies the recursive strict class and its closure.",
+          "hypotheses": "The matrix is real and square in arbitrary positive dimension, with nonnegative entries, nonzero determinant, and nonpositive off-diagonal entries of its inverse.",
+          "reviewer": "site-review--B2smfffCcSSezAhc7TKJxsjXvzcP6LR9mHmpffbJGw",
+          "scope": "Section 4(d) gives a single universal assertion with all inverse M-matrices in scope. Sections 4(a)–(c) ask distinct questions on log-supermodularity of ordinary or α-permanents.",
+          "source_statement": "Suvrit Sra, A Koteljanskii inequality for permanents, arXiv:2609.39979v1, §4(d), p. 6, asks whether its displayed f_A is Lorentzian for every inverse M-matrix A."
+        },
+        "dependencies": "The target uses Mathlib determinant, matrix inverse, permanent, symmetric real matrix eigenvalues, polynomial coefficients, homogeneity, and partial differentiation.",
+        "domains": "The dimension ranges over positive naturals, matrix entries and polynomial coefficients are real, and all subsets of the finite matrix index set contribute monomials.",
+        "evidence": {
+          "audit_sha256": "5bed5522358ba2b65b1b933332bcf8f1c561cc49f0fce62b79bfc69c16720129",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8368fba31fa0535a425536365fff49e3c068c7cf293acd46e03636b64be1180c"
+        },
+        "nonvacuity": "The identity is an inverse M-matrix in each positive dimension. All diagonal entries of an inverse M-matrix are positive by the diagonal equation for the product with its inverse, making all principal permanents positive.",
+        "preparer": "site-publication-ae9878f0ef7d8350942dfd61b15748269b98f90e",
+        "reviewer": "site-review--B2smfffCcSSezAhc7TKJxsjXvzcP6LR9mHmpffbJGw",
+        "source_sha256": "d3adc67f83362a8527d6c84264cf8a781d1627365c0c5bf8505ec346cf2cd1cc",
+        "target_digest": "850e1a59cccafbdb4ddc9b028170839b94fe449d6e36d2f5383833bde74a4696"
+      },
       "source": {
         "authors": [
           "Suvrit Sra"
@@ -34,7 +58,7 @@
         "revision": "ae9878f0ef7d8350942dfd61b15748269b98f90e",
         "sha256": "d3adc67f83362a8527d6c84264cf8a781d1627365c0c5bf8505ec346cf2cd1cc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "850e1a59cccafbdb4ddc9b028170839b94fe449d6e36d2f5383833bde74a4696"
     }
   }

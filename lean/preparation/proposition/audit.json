@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included. The dimension-zero convention would give the positive constant one and has no effect on the universal answer.",
+      "clause": "dimension-and-direction",
+      "conclusion": "The registered proposition asserts Lorentzianity for each eligible matrix. A counterexample gives a proof of the literal negation of this proposition.",
+      "definitions": "Fin n is identified with the source index set [n] by i ↦ i+1. The polynomial has an additional coordinate x₀.",
+      "dependencies": "The target quantifies over Mathlib real matrices and uses the local inverse M-matrix and Lorentzian predicates.",
+      "hypotheses": "The proposition requires 0 < n and the inverse M-matrix predicate. Its domain includes matrices with zero entries and nonsymmetrizable matrices.",
+      "nonvacuity": "The identity matrix in every positive dimension and the explicit five-dimensional witness both meet the matrix hypotheses.",
+      "quantifiers": "The positive natural number n is arbitrary, and every real square matrix of size n is tested under the inverse M-matrix hypothesis.",
+      "scope_and_credit": "Suvrit Sra poses the universal question in arXiv:2609.39979v1, §4(d), p. 6. TrureTuring supplies the later formal disproof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries of A and zero off-diagonal entries of A⁻¹ are allowed. In dimension one the off-diagonal condition has an empty index set.",
+      "clause": "inverse-m-matrix",
+      "conclusion": "The formal predicate accepts precisely the real inverse M-matrices of Sra’s Definition 1.3 and gates the universal Lorentzianity claim.",
+      "definitions": "In the real field IsUnit A.det means the determinant is nonzero. For an eligible A set M = A⁻¹ in Definition 1.3. Conversely A = M⁻¹ for a nonsingular M-matrix supplies all three Lean conjuncts since A⁻¹ = M.",
+      "dependencies": "The predicate uses the real determinant and Mathlib’s nonsingular matrix inverse with the determinant-unit condition.",
+      "hypotheses": "The three conjuncts require entrywise nonnegativity, invertibility, and nonpositive off-diagonal entries of the inverse.",
+      "nonvacuity": "For A = I, the determinant is one, all matrix entries are nonnegative, and every off-diagonal entry of its inverse is zero.",
+      "quantifiers": "Nonnegativity ranges over every ordered pair of indices. The inverse sign condition ranges over every pair of distinct indices.",
+      "scope_and_credit": "The matrix condition is attributed to Sra’s Definition 1.3. The same domain underlies §4(d) and the fixed upstream claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For S empty there is one permutation and its product is empty, giving one. The full set recovers the permanent of A.",
+      "clause": "principal-permanent",
+      "conclusion": "The returned real number is exactly per(A[S,S]) and is used as the denominator of the monomial indexed by S.",
+      "definitions": "The same inclusion from the subtype S restricts rows and columns. Permutation inversion equates Mathlib’s column-indexed product with Sra’s row-indexed product.",
+      "dependencies": "The definition unfolds to Mathlib Matrix.submatrix and Matrix.permanent. PSW.principalPermanent at the cited upstream commit has the same body.",
+      "hypotheses": "Principal restriction is defined for every real square matrix. The inverse M-matrix predicate is used to show all its principal permanents are positive.",
+      "nonvacuity": "Write M = A⁻¹. In (AM)ᵢᵢ = 1 the off-diagonal summands are nonpositive, so Aᵢᵢ Mᵢᵢ ≥ 1 and Aᵢᵢ > 0. The identity term then makes every principal permanent positive.",
+      "quantifiers": "The finite subset S ranges over all subsets of the n indices. The permanent sums over all permutations of the subtype indexed by S.",
+      "scope_and_credit": "Sra’s introduction and equation (1.2) supply the principal restriction, empty convention, and ordinary permutation permanent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes x₀ⁿ with coefficient one. The full subset contributes the product of all xᵢ for i ≥ 1 with x₀ exponent zero.",
+      "clause": "reciprocal-polynomial",
+      "conclusion": "Each term has degree n since |S| ≤ n. Adding these terms gives exactly the homogeneous polynomial displayed in §4(d).",
+      "definitions": "The coefficient is the real reciprocal of the ordinary principal permanent. The Option variable none represents x₀ and some i represents xᵢ₊₁.",
+      "dependencies": "The implementation uses Mathlib finite sums and products and MvPolynomial scalar and variable constructors C and X.",
+      "hypotheses": "Every allowed matrix has positive principal permanents, so Lean’s total real inverse agrees with every denominator in the displayed source formula.",
+      "nonvacuity": "The empty summand is present in every dimension, and its monomial x₀ⁿ is distinct from each monomial indexed by a nonempty subset.",
+      "quantifiers": "The sum ranges over all finite subsets of Fin n. Each inner product has exactly one variable for each index in that subset.",
+      "scope_and_credit": "The reciprocal coefficients and the homogenizing variable come from Sra’s displayed formula in §4(d), p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the only exponent vector is zero and the constant coefficient must be positive. At degree one every linear coefficient must be positive.",
+      "clause": "positive-homogeneous-base",
+      "conclusion": "The positiveHomogeneous predicate represents the positive cone used at every degree of the recursive definition of the strict class.",
+      "definitions": "The exponent vector is a natural-number finitely supported function on the n+1 variables, and its sum gives the monomial’s total degree.",
+      "dependencies": "The predicate uses Mathlib IsHomogeneous and coeff on the full degree-d exponent layer. The recursion calls this same predicate in both base cases.",
+      "hypotheses": "Homogeneity and positivity of every degree-d coefficient are both required. The strict classes in degrees zero and one use exactly these conditions.",
+      "nonvacuity": "The polynomial 1 at degree zero and the sum of all variables at degree one give members of the two base classes.",
+      "quantifiers": "Every exponent vector having total degree d is tested for strict positivity, independently of whether it belongs to the support.",
+      "scope_and_credit": "Brändén and Huh define the positive coefficient space in §2.1 and identify it with the strict classes of degrees zero and one in Definition 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero eigenvalue excludes the strict quadratic class. The closure may still contain a singular quadratic when strict approximants exist.",
+      "clause": "strict-quadratic-hessian",
+      "conclusion": "The condition on indexed eigenvalues gives a nonsingular Hessian with exactly one positive eigenvalue counted with multiplicity.",
+      "definitions": "A quadratic’s second partials are constant, so their coefficients at exponent zero are the Hessian entries. Mixed derivatives commute, giving a real symmetric Hessian.",
+      "dependencies": "Mathlib supplies pderiv, coeff, Matrix.IsHermitian and its eigenvalue family. The real Hermitian spectrum lists eigenvalues with multiplicity.",
+      "hypotheses": "The quadratic branch combines positivity and homogeneity with the Hermitian Hessian spectrum. Nonzero eigenvalues express nonsingularity.",
+      "nonvacuity": "For m = n+1 variables, (Σᵢ xᵢ)² − ½Σᵢ xᵢ² has every coefficient positive and Hessian 2J−I with one positive eigenvalue and all others negative.",
+      "quantifiers": "The Hessian is indexed by all n+1 variables. Its spectrum predicate tests all eigenvalue indices and requires exactly one positive index.",
+      "scope_and_credit": "The exact quadratic signature test is the degree-two clause of Brändén and Huh’s Definition 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree three tests every first partial in the strict quadratic class. Higher degrees reach that class by repeated partial differentiation.",
+      "clause": "strict-higher-degree-recursion",
+      "conclusion": "The recursive criterion is satisfied precisely when the degree and positivity condition and every required strict derivative condition hold.",
+      "definitions": "Differentiation is the formal polynomial partial derivative pderiv i, including differentiation with respect to the variable indexed by none.",
+      "dependencies": "The recursive call decreases the natural-number degree by one and uses the same Mathlib coefficient and differentiation definitions as the lower branches.",
+      "hypotheses": "The positive homogeneous condition is required at the current degree in addition to strict Lorentzianity of all first partial derivatives.",
+      "nonvacuity": "An explicit strict polynomial in m variables and degree d ≥ 3 has coefficient t^(Σᵢ aᵢ²)/∏ᵢ aᵢ! at exponent a of degree d, with 0 < t < 1. After d−2 partials with multiplicities b, its Hessian is a positive diagonal congruence of J − (1−t²)I times t^(Σᵢ bᵢ²), where J is the all-ones matrix and the i-th diagonal factor is t^(2bᵢ+1). This matrix has one positive and m−1 negative eigenvalues. All intermediate derivative coefficients of the required degrees are positive.",
+      "quantifiers": "For each degree k+3 the definition quantifies over every variable and the derivative is tested at degree k+2.",
+      "scope_and_credit": "Brändén and Huh’s Definition 2.1 requires every first partial to belong to the strict class of degree d−1 when d exceeds two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closure admits zero coefficients and singular quadratic Hessians when approximants exist. Taking ε>0 excludes the meaningless requirement of a negative error bound.",
+      "clause": "lorentzian-closure",
+      "conclusion": "The ε approximation condition states exactly that f belongs to the Euclidean coefficient closure of the strict degree-d class.",
+      "definitions": "There are finitely many degree-d exponents on Option (Fin n). The maximum absolute coefficient error and Euclidean coefficient norm define the same topology there.",
+      "dependencies": "The target uses Mathlib real absolute value and polynomial coefficients. Equivalence of norms in the finite degree layer justifies the closure representation.",
+      "hypotheses": "The polynomial f must be homogeneous of degree d, and each g is homogeneous of degree d by the strict predicate. All other coefficients vanish for both.",
+      "nonvacuity": "Every strictly Lorentzian polynomial can approximate itself for all positive errors. Positive constants give immediate examples in degree zero.",
+      "quantifiers": "For each positive real ε there is a single strict degree-d polynomial g with the coefficient inequality holding simultaneously for every degree-d exponent vector.",
+      "scope_and_credit": "Closure is the final clause of Brändén and Huh’s Definition 2.1. Sra invokes that ordinary Lorentzian property for the reciprocal polynomial.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8368fba31fa0535a425536365fff49e3c068c7cf293acd46e03636b64be1180c",
+  "repository": "lean4human/L4H-20261209-095634-F182-SraReciprocalPermanentLorentzian",
+  "reviewer_operation": "site-review--B2smfffCcSSezAhc7TKJxsjXvzcP6LR9mHmpffbJGw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Lean cover Sra’s affirmative assertion over all real inverse M-matrices in positive dimensions. They preserve principal restriction and the empty convention, the displayed ordinary reciprocal-permanent coefficients, the homogenizing variable, and Brändén–Huh’s complete strict recursion with Euclidean coefficient closure. The theorem proving the negation belongs to the fixed TrureTuring module. The three adjacent questions concern log-supermodularity.",
+  "source_digest": "d3adc67f83362a8527d6c84264cf8a781d1627365c0c5bf8505ec346cf2cd1cc",
+  "target_id": "proposition"
+}

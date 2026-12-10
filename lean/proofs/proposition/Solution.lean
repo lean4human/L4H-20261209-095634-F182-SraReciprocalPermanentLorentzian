@@ -20,12 +20,20 @@ private theorem strictlyLorentzian_to_trureturing {n : ℕ} (d : ℕ)
           SraReciprocalPermanentLorentzianRefutation.strictlyLorentzian,
           SraReciprocalPermanent.positiveHomogeneous,
           SraReciprocalPermanentLorentzianRefutation.positiveHomogeneous] using hf
-      · simpa only [SraReciprocalPermanent.strictlyLorentzian,
-          SraReciprocalPermanentLorentzianRefutation.strictlyLorentzian,
-          SraReciprocalPermanent.positiveHomogeneous,
-          SraReciprocalPermanentLorentzianRefutation.positiveHomogeneous,
-          SraReciprocalPermanent.quadraticHessian,
-          SraReciprocalPermanentLorentzianRefutation.quadraticHessian] using hf
+      · rw [SraReciprocalPermanent.strictlyLorentzian] at hf
+        rw [SraReciprocalPermanentLorentzianRefutation.strictlyLorentzian]
+        refine ⟨?_, ?_⟩
+        · simpa only [SraReciprocalPermanent.positiveHomogeneous,
+            SraReciprocalPermanentLorentzianRefutation.positiveHomogeneous] using hf.1
+        · have hHessian : SraReciprocalPermanent.quadraticHessian f =
+              SraReciprocalPermanentLorentzianRefutation.quadraticHessian f := rfl
+          let hasRequiredSpectrum (H : Matrix (Option (Fin n)) (Option (Fin n)) ℝ) : Prop :=
+            ∃ h : H.IsHermitian,
+              (∀ i : Option (Fin n), h.eigenvalues i ≠ 0) ∧
+              ∃! i : Option (Fin n), 0 < h.eigenvalues i
+          have hSpectrum : hasRequiredSpectrum (SraReciprocalPermanent.quadraticHessian f) :=
+            hf.2
+          exact Eq.mp (congrArg hasRequiredSpectrum hHessian) hSpectrum
       · rw [SraReciprocalPermanent.strictlyLorentzian] at hf
         rw [SraReciprocalPermanentLorentzianRefutation.strictlyLorentzian]
         refine ⟨?_, fun i => ih _ (hf.2 i)⟩
